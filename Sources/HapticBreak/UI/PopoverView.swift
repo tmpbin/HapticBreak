@@ -141,8 +141,12 @@ struct PopoverView: View {
                     } label: {
                         Image(systemName: "die.face.5")
                     }
-                    .buttonStyle(.borderless)
+                    .buttonStyle(.icon)
                     .help(L.t("help.dice"))
+                    .accessibilityLabel(L.t("help.dice"))
+                    // The ~15 pt glyph sits centred in its 24 pt target; give the trailing slack back so the
+                    // glyph stays on the content edge and the target spills into the panel's margin.
+                    .padding(.trailing, -(Theme.minHit - 15) / 2)
                 }
                 HStack(spacing: 8) {
                     Label(L.t("label.intensity"), systemImage: "dial.medium")
@@ -220,9 +224,14 @@ struct PopoverView: View {
             if !viewModel.sceneText.isEmpty {
                 Label(viewModel.sceneText, systemImage: "moon.stars")
                     .foregroundStyle(.secondary)
-                Button(L.t("scene.cancel")) { viewModel.cancelScene() }
-                    .buttonStyle(.plain)
-                    .foregroundStyle(Color.accentColor)
+                Button { viewModel.cancelScene() } label: {
+                    // Caption-sized text link: the button's own frame carries the padding (that is the
+                    // pointer target — `contentShape` alone can't reach outside it) …
+                    Text(L.t("scene.cancel")).padding(6).contentShape(Rectangle())
+                }
+                .buttonStyle(.plain)
+                .foregroundStyle(Color.accentColor)
+                .padding(-6)   // … and the layout gives it back: this row must stay exactly one caption line high.
             } else if let key = autoResumeKey {
                 Label(L.t(key), systemImage: "sparkles")
                     .foregroundStyle(.secondary)

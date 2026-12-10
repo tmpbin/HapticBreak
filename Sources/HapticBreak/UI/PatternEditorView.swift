@@ -67,7 +67,7 @@ struct PatternEditorView: View {
             Label(L.t("editor.title"), systemImage: "slider.horizontal.3").font(.headline)
             Spacer()
             Toggle(isOn: $fireOnDrag) { Text(L.t("editor.fireOnDrag")).font(.caption) }
-                .toggleStyle(.switch).controlSize(.mini).fixedSize()
+                .toggleStyle(.rowSwitch(reach: 4)).controlSize(.small).fixedSize()
             copyBuiltinMenu
             Button {
                 loadDraft(PatternEditorView.newDraft())
@@ -121,15 +121,15 @@ struct PatternEditorView: View {
                         Button { settings.selectedPatternID = pattern.id } label: {
                             Image(systemName: pattern.id == settings.selectedPatternID ? "star.fill" : "star")
                         }
-                        .buttonStyle(.borderless).help(L.t("editor.setCurrent")).accessibilityLabel(L.t("editor.setCurrent"))
+                        .buttonStyle(.icon).help(L.t("editor.setCurrent")).accessibilityLabel(L.t("editor.setCurrent"))
                         Button { viewModel.testPattern(pattern) } label: { Image(systemName: "play.circle") }
-                            .buttonStyle(.borderless).help(L.t("editor.testShort")).accessibilityLabel(L.t("editor.testThis"))
+                            .buttonStyle(.icon).help(L.t("editor.testShort")).accessibilityLabel(L.t("editor.testThis"))
                         Button { loadDraft(pattern) } label: { Image(systemName: "pencil") }
-                            .buttonStyle(.borderless).help(L.t("editor.edit")).accessibilityLabel(L.t("editor.editThis"))
+                            .buttonStyle(.icon).help(L.t("editor.edit")).accessibilityLabel(L.t("editor.editThis"))
                         Button { settings.deleteCustomPattern(id: pattern.id) } label: {
                             Image(systemName: "trash").foregroundStyle(.red)
                         }
-                        .buttonStyle(.borderless).help(L.t("editor.delete")).accessibilityLabel(L.t("editor.deleteThis"))
+                        .buttonStyle(.icon).help(L.t("editor.delete")).accessibilityLabel(L.t("editor.deleteThis"))
                     }
                     .padding(8)
                     .background(Theme.neutralFill)
@@ -226,8 +226,10 @@ struct PatternEditorView: View {
                     Image(systemName: "plus.circle.fill")
                         .font(.system(size: 20))
                         .foregroundStyle(.secondary)
+                        .padding(4).contentShape(Rectangle())   // 28 pt pointer target …
                 }
                 .buttonStyle(.plain)
+                .padding(-4)                                    // … with the layout unchanged
                 .padding(.leading, 14)
                 .padding(.bottom, Self.canvasHeight / 2 - 10)
                 .help(L.t("editor.addStep"))
@@ -270,13 +272,13 @@ struct PatternEditorView: View {
                 Spacer()
 
                 Button { move(index, by: -1) } label: { Image(systemName: "arrow.left") }
-                    .buttonStyle(.borderless).disabled(index == 0)
+                    .buttonStyle(.icon).disabled(index == 0)
                     .help(L.t("editor.moveLeft")).accessibilityLabel(L.t("editor.moveLeft"))
                 Button { move(index, by: 1) } label: { Image(systemName: "arrow.right") }
-                    .buttonStyle(.borderless).disabled(index == draft.steps.count - 1)
+                    .buttonStyle(.icon).disabled(index == draft.steps.count - 1)
                     .help(L.t("editor.moveRight")).accessibilityLabel(L.t("editor.moveRight"))
                 Button { duplicate(index) } label: { Image(systemName: "plus.square.on.square") }
-                    .buttonStyle(.borderless)
+                    .buttonStyle(.icon)
                     .help(L.t("editor.duplicateStep")).accessibilityLabel(L.t("editor.duplicateStep"))
                 Button {
                     let removed = draft.steps.remove(at: index)
@@ -284,7 +286,7 @@ struct PatternEditorView: View {
                 } label: {
                     Image(systemName: "trash").foregroundStyle(.red)
                 }
-                .buttonStyle(.borderless)
+                .buttonStyle(.icon)
                 .disabled(draft.steps.count <= 1)
                 .help(L.t("editor.deleteStep")).accessibilityLabel(L.t("editor.deleteStep"))
             }

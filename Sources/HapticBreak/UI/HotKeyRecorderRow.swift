@@ -43,8 +43,9 @@ struct HotKeyRecorderRow: View {
                 .disabled(!isEnabled)
                 .opacity(isEnabled ? 1 : 0.45)
                 if let enabled {
+                    // The title is the row's label, so only the bare switch is on screen: pad its target.
                     Toggle(title, isOn: enabled)
-                        .toggleStyle(.switch)
+                        .toggleStyle(.rowSwitch(reach: 8))
                         .controlSize(.mini)
                         .labelsHidden()
                 }

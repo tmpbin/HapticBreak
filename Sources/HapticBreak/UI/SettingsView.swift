@@ -115,9 +115,9 @@ struct SettingsView: View {
                 }
                 .id("pick.interval.\(l10n.language.rawValue)")
 
-                Stepper(settings.restMinutes == 0 ? L.t("settings.restOff")
-                                                  : L.t("settings.restN", settings.restMinutes),
-                        value: $settings.restMinutes, in: 0...30)
+                NumberStepper(settings.restMinutes == 0 ? L.t("settings.restOff")
+                                                        : L.t("settings.restN", settings.restMinutes),
+                              value: $settings.restMinutes, in: 0...30)
             } header: {
                 Text(L.t("settings.section.cycle"))
             } footer: {
@@ -164,6 +164,7 @@ struct SettingsView: View {
             }
         }
         .formStyle(.grouped)
+        .toggleStyle(.rowSwitch)   // a row's whole height flips its switch, not just the 36×16 pt control
     }
 
     // MARK: - Advanced
@@ -171,12 +172,12 @@ struct SettingsView: View {
     private var advancedForm: some View {
         Form {
             Section {
-                Stepper(L.t("settings.pulseInterval", settings.remindPulseSeconds),
-                        value: $settings.remindPulseSeconds, in: 10...120, step: 5)
-                Stepper(L.t("settings.pulseMax", settings.remindPulseMax),
-                        value: $settings.remindPulseMax, in: 1...10)
-                Stepper(L.t("help.postpone", settings.postponeMinutes),
-                        value: $settings.postponeMinutes, in: 1...30)
+                NumberStepper(L.t("settings.pulseInterval", settings.remindPulseSeconds),
+                              value: $settings.remindPulseSeconds, in: 10...120, step: 5)
+                NumberStepper(L.t("settings.pulseMax", settings.remindPulseMax),
+                              value: $settings.remindPulseMax, in: 1...10)
+                NumberStepper(L.t("help.postpone", settings.postponeMinutes),
+                              value: $settings.postponeMinutes, in: 1...30)
                 Toggle(L.t("settings.typingDefer"), isOn: $settings.typingAwareDefer)
                 Toggle(L.t("settings.headsUp"), isOn: $settings.gentleHeadsUp)
                 Toggle(L.t("settings.panelHeartbeat"), isOn: $settings.panelHeartbeat)
@@ -192,12 +193,12 @@ struct SettingsView: View {
 
             Section {
                 Toggle(L.t("settings.idle"), isOn: $settings.idleEnabled)
-                Stepper(L.t("settings.idleSeconds", settings.idlePauseSeconds),
-                        value: $settings.idlePauseSeconds, in: 15...600, step: 15)
+                NumberStepper(L.t("settings.idleSeconds", settings.idlePauseSeconds),
+                              value: $settings.idlePauseSeconds, in: 15...600, step: 15)
                     .disabled(!settings.idleEnabled)
-                Stepper(settings.idleResetMinutes == 0 ? L.t("settings.idleResetOff")
-                                                       : L.t("settings.idleResetN", settings.idleResetMinutes),
-                        value: $settings.idleResetMinutes, in: 0...60, step: 1)
+                NumberStepper(settings.idleResetMinutes == 0 ? L.t("settings.idleResetOff")
+                                                             : L.t("settings.idleResetN", settings.idleResetMinutes),
+                              value: $settings.idleResetMinutes, in: 0...60, step: 1)
                     .disabled(!settings.idleEnabled)
                 Toggle(L.t("settings.fullscreen"), isOn: $settings.skipDuringFullscreen)
                 Toggle(L.t("settings.mic"), isOn: $settings.pauseDuringMic)
@@ -296,5 +297,6 @@ struct SettingsView: View {
             }
         }
         .formStyle(.grouped)
+        .toggleStyle(.rowSwitch)
     }
 }
