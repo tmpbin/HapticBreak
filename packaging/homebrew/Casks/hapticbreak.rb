@@ -13,8 +13,8 @@
 #   sha256:  shasum -a 256 HapticBreak-<版本>.dmg
 
 cask "hapticbreak" do
-  version "1.3.2"
-  sha256 "adc67d2e78e709660deadf1595508bac83a4dfa99853e893275581474900d9fb"
+  version "1.3.3"
+  sha256 "acb67074fb78b30e53a223b8b839df75d5270e27f8fa03835c543d7e867d23c5"
 
   url "https://github.com/tmpbin/HapticBreak/releases/download/v#{version}/HapticBreak-#{version}.dmg",
       verified: "github.com/tmpbin/HapticBreak/"
