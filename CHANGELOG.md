@@ -11,6 +11,8 @@
 
 ## [Unreleased]
 
+## [1.3.3] - 2026-12-11
+
 点击目标体检：设置里的数字调整换成大面积胶囊步进器，开关整行可点，小图标 / 文字链接的点击区补足到 24 pt。
 
 ### Changed
@@ -270,7 +272,8 @@ App Nap 拉长、秒针始终平滑；外接触控板热插拔自动恢复；诚
 - 独立分发（非 App Store）：`build.sh` 支持版本注入与可选 Developer ID 签名 / 公证；
   GitHub Actions 推送 tag 自动构建、按本更新日志生成 Release（`.dmg` + `.zip`）。
 
-[Unreleased]: https://github.com/tmpbin/HapticBreak/compare/v1.3.2...HEAD
+[Unreleased]: https://github.com/tmpbin/HapticBreak/compare/v1.3.3...HEAD
+[1.3.3]: https://github.com/tmpbin/HapticBreak/compare/v1.3.2...v1.3.3
 [1.3.2]: https://github.com/tmpbin/HapticBreak/compare/v1.3.1...v1.3.2
 [1.3.1]: https://github.com/tmpbin/HapticBreak/compare/v1.3.0...v1.3.1
 [1.3.0]: https://github.com/tmpbin/HapticBreak/compare/v1.2.0...v1.3.0
